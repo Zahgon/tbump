@@ -54,7 +54,7 @@ class ConfigFileUpdater(Action, metaclass=abc.ABCMeta):
 
     @property
     def relative_path(self) -> Path:
-        return self.project_path / self.path
+        pass
 
     def print_self(self) -> None:
         from tbump.cli import print_diff
@@ -192,8 +192,7 @@ def validate_basic_schema(config: dict) -> None:
     hook_schema = schema.Schema({"name": str, "cmd": str})
 
     def validate_re(regex: str) -> str:
-        re.compile(regex, re.VERBOSE)
-        return regex
+        pass
 
     tbump_schema = schema.Schema(
         {

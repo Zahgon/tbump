@@ -18,15 +18,7 @@ class TbumpTomlAlreadyExists(Error):
 
 
 def find_files(working_path: Path, current_version: str) -> List[str]:
-    ui.info_2("Looking for files matching", ui.bold, current_version)
-    cmd = ["grep", "--fixed-strings", "--files-with-matches", current_version]
-    _, out = run_git_captured(working_path, *cmd, check=True)
-    res: List[str] = []
-    ui.info("Found following matching files")
-    for file in out.splitlines():
-        ui.info(" * ", file)
-        res.append(file)
-    return res
+    pass
 
 
 def init(
